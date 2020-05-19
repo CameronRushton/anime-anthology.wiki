@@ -1,0 +1,30 @@
+Welcome to the anime-anthology wiki!
+
+Setup
+
+We use Spring boot with the Lombok plugin and mysql for the DB in a docker container.
+
+Set up the mysql container:
+[Get it here](https://hub.docker.com/_/mysql/)
+
+On Windows 10:
+Make sure docker is running.
+docker pull mysql
+docker run --name syadb -e MYSQL_ROOT_PASSWORD=secret -d mysql:latest
+docker exec -it syadb bash
+mysql -u root -p
+Enter 'secret'
+
+You can now issue mysql commands.
+create database sya;
+create user 'dev'@'%' identified by 'secret';
+grant all on syadb.* to 'dev'@'%';
+
+use sya (we should see that we are now using this db)
+
+
+When deploying to prod - be sure to revoke permissions to mod the db:
+revoke all on syadb.* from 'dev'@'%';
+grant select, insert, delete, update on syadb.* to 'dev'@'%';
+
+When doing dev work again, grant permissions.

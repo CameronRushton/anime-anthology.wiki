@@ -39,3 +39,11 @@ When doing dev work again, grant permissions.
 
 
 to start the container once it's not running: docker start <container>
+
+
+Dump and restore data:
+# Backup
+docker exec CONTAINER /usr/bin/mysqldump -u root --password=root DATABASE > backup.sql
+
+# Restore
+cat backup.sql | docker exec -i CONTAINER /usr/bin/mysql -u root --password=root DATABASE

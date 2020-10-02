@@ -13,7 +13,7 @@ Make sure docker is running.
 
 docker pull mysql
 
-docker run -p 3306:3306 --name sya -e MYSQL_ROOT_PASSWORD=secret -e MYSQL_DATABASE=syadb -e MYSQL_USER=sa -e MYSQL_PASSWORD=secret -d mysql:latest
+docker run -p 3306:3306 --expose 3306 --name sya -e MYSQL_ROOT_PASSWORD=secret -e MYSQL_DATABASE=syadb -e MYSQL_USER=sa -e MYSQL_PASSWORD=secret -d mysql:latest
 
 docker exec -it syadb bash
 

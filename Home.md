@@ -15,7 +15,7 @@ docker pull mysql
 
 docker run -p 3306:3306 --expose 3306 --name sya -e MYSQL_ROOT_PASSWORD=secret -e MYSQL_DATABASE=syadb -e MYSQL_USER=sa -e MYSQL_PASSWORD=secret -d mysql:latest
 
-docker exec -it syadb bash
+docker exec -it sya bash
 
 mysql -u root -p
 
@@ -23,12 +23,13 @@ Enter 'secret'
 
 You can now issue mysql commands.
 
-create database sya;
+create database syadb; (if it's not already created)
 
+Optional (?)
 create user 'dev'@'%' identified by 'secret'; 
 grant all on syadb.* to 'dev'@'%'; 
 
-use sya (we should see that we are now using this db)
+use syadb (we should see that we are now using this db)
 
 
 When deploying to prod - be sure to revoke permissions to mod the db:
